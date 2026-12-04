@@ -89,6 +89,7 @@ jobs:
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
           "$BT/apksigner" verify --verbose --print-certs rim-coffee.apk > firma.txt
           "$BT/aapt2" dump badging rim-coffee.apk > badging.txt
+          grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-permission)" badging.txt || true
           "$BT/aapt2" dump permissions rim-coffee.apk > permisos.txt
           sha256sum rim-coffee.apk | cut -d' ' -f1 > sha256.txt
           python3 tool/ficha_tecnica.py > FICHA_TECNICA.md

@@ -41,7 +41,9 @@ def leer(nombre):
 
 
 def android(api):
-    return f"API {api} (Android {ANDROID.get(int(api), '?')})" if api else "?"
+    if not api or not str(api).isdigit():
+        return "?"
+    return f"API {api} (Android {ANDROID.get(int(api), '?')})"
 
 
 badging = leer("badging.txt")
@@ -58,8 +60,11 @@ paquete = campo(r"package: name='([^']+)'")
 version = campo(r"versionName='([^']+)'")
 codigo = campo(r"versionCode='([^']+)'")
 nombre = campo(r"application-label:'([^']+)'")
-minimo = campo(r"sdkVersion:'(\d+)'")
+minimo = campo(r"(?:^|\n)(?:minSdkVersion|sdkVersion):'(\d+)'")
 objetivo = campo(r"targetSdkVersion:'(\d+)'")
+if minimo == "?":
+    # Algunas versiones de aapt2 solo lo ponen en la línea "package:".
+    minimo = campo(r"minSdkVersion='(\d+)'")
 permisos = sorted(set(re.findall(r"uses-permission: name='([^']+)'", badging)))
 
 dn = campo(r"Signer #1 certificate DN: (.+)", firma)
