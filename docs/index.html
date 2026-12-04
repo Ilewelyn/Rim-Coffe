@@ -46,7 +46,7 @@
                      border-radius: 999px; font: inherit; font-weight: 600; cursor: pointer; }
   .pestanas button[aria-selected="true"] { background: var(--turquesa); border-color: var(--turquesa); color: #fff; }
   .galeria { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 16px; }
-  .galeria[hidden] { display: none; }
+  .galeria[hidden], .pestanas button[hidden], section[hidden] { display: none; }
   figure { margin: 0; background: #fff; border: 1px solid var(--linea); border-radius: 18px; padding: 10px; text-align: center; }
   figure img { width: 100%; aspect-ratio: 9 / 19.5; object-fit: cover; border-radius: 12px; background: #eef2f4; display: block; }
   figure.sin-imagen img { display: none; }
@@ -104,22 +104,22 @@
   </div>
 
   <div class="galeria" data-rol="beneficiario">
-    <figure><img src="capturas/beneficiario/01-panel.png" alt="Panel del beneficiario" loading="lazy"><figcaption>Panel</figcaption></figure>
-    <figure><img src="capturas/beneficiario/02-reportes.png" alt="Reportes" loading="lazy"><figcaption>Reportes</figcaption></figure>
-    <figure><img src="capturas/beneficiario/03-usuarios.png" alt="Usuarios y códigos" loading="lazy"><figcaption>Usuarios y códigos</figcaption></figure>
-    <figure><img src="capturas/beneficiario/04-negocio.png" alt="Datos del negocio" loading="lazy"><figcaption>Negocio</figcaption></figure>
+    <figure><img src="capturas/beneficiario/01-panel.png" alt="Panel del beneficiario"><figcaption>Panel</figcaption></figure>
+    <figure><img src="capturas/beneficiario/02-reportes.png" alt="Reportes"><figcaption>Reportes</figcaption></figure>
+    <figure><img src="capturas/beneficiario/03-usuarios.png" alt="Usuarios y códigos"><figcaption>Usuarios y códigos</figcaption></figure>
+    <figure><img src="capturas/beneficiario/04-negocio.png" alt="Datos del negocio"><figcaption>Negocio</figcaption></figure>
   </div>
   <div class="galeria" data-rol="administrador" hidden>
-    <figure><img src="capturas/administrador/01-turno.png" alt="Código de turno" loading="lazy"><figcaption>Código de turno</figcaption></figure>
-    <figure><img src="capturas/administrador/02-mesas.png" alt="Mesas" loading="lazy"><figcaption>Mesas</figcaption></figure>
-    <figure><img src="capturas/administrador/03-pedidos.png" alt="Pedidos" loading="lazy"><figcaption>Pedidos</figcaption></figure>
-    <figure><img src="capturas/administrador/04-cobrar.png" alt="Cuenta y cobro" loading="lazy"><figcaption>Cuenta y cobro</figcaption></figure>
+    <figure><img src="capturas/administrador/01-turno.png" alt="Código de turno"><figcaption>Código de turno</figcaption></figure>
+    <figure><img src="capturas/administrador/02-mesas.png" alt="Mesas"><figcaption>Mesas</figcaption></figure>
+    <figure><img src="capturas/administrador/03-pedidos.png" alt="Pedidos"><figcaption>Pedidos</figcaption></figure>
+    <figure><img src="capturas/administrador/04-cobrar.png" alt="Cuenta y cobro"><figcaption>Cuenta y cobro</figcaption></figure>
   </div>
   <div class="galeria" data-rol="cliente" hidden>
-    <figure><img src="capturas/cliente/01-bienvenida.png" alt="Bienvenida" loading="lazy"><figcaption>Bienvenida</figcaption></figure>
-    <figure><img src="capturas/cliente/02-menu.png" alt="Menú" loading="lazy"><figcaption>Menú</figcaption></figure>
-    <figure><img src="capturas/cliente/03-mi-pedido.png" alt="Mi pedido" loading="lazy"><figcaption>Mi pedido</figcaption></figure>
-    <figure><img src="capturas/cliente/04-pedido-enviado.png" alt="Pedido enviado" loading="lazy"><figcaption>Pedido enviado</figcaption></figure>
+    <figure><img src="capturas/cliente/01-bienvenida.png" alt="Bienvenida"><figcaption>Bienvenida</figcaption></figure>
+    <figure><img src="capturas/cliente/02-menu.png" alt="Menú"><figcaption>Menú</figcaption></figure>
+    <figure><img src="capturas/cliente/03-mi-pedido.png" alt="Mi pedido"><figcaption>Mi pedido</figcaption></figure>
+    <figure><img src="capturas/cliente/04-pedido-enviado.png" alt="Pedido enviado"><figcaption>Pedido enviado</figcaption></figure>
   </div>
 </section>
 
@@ -138,11 +138,25 @@
     document.querySelectorAll('.galeria').forEach(g => { g.hidden = g.dataset.rol !== b.dataset.rol; });
   }));
 
-  // Si una captura todavía no se sube, se muestra "Captura pendiente".
+  // Solo se muestran las capturas que sí existen. Si un rol todavía no
+  // tiene ninguna, se oculta su pestaña.
+  function revisarRoles() {
+    let primera = null;
+    botones.forEach(b => {
+      const g = document.querySelector('.galeria[data-rol="' + b.dataset.rol + '"]');
+      const hay = g.querySelector('figure') !== null;
+      b.hidden = !hay;
+      if (hay && !primera) primera = b;
+    });
+    document.getElementById('capturas').hidden = !primera;
+    const activa = [...botones].find(b => b.getAttribute('aria-selected') === 'true');
+    if (primera && (!activa || activa.hidden)) primera.click();
+  }
   document.querySelectorAll('figure img').forEach(img => {
-    const marcar = () => img.parentElement.classList.add('sin-imagen');
-    img.addEventListener('error', marcar);
-    if (img.complete && img.naturalWidth === 0) marcar();
+    img.loading = 'eager';
+    const quitar = () => { img.closest('figure').remove(); revisarRoles(); };
+    img.addEventListener('error', quitar);
+    if (img.complete && img.naturalWidth === 0) quitar();
   });
 
   // Versión y descargas reales, tomadas de las publicaciones (Releases) del repositorio.

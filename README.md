@@ -40,25 +40,8 @@ pero la app sirve para **cualquier cafetería**: cada negocio pone su nombre, lo
 
 ## Capturas desde un dispositivo
 
-Pruebas de las interfaces principales de cada rol, tomadas en un celular Android con la app instalada desde el botón de descarga.
-
-### Beneficiario (dueño)
-
-| Panel | Reportes | Usuarios y códigos | Negocio |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/capturas/beneficiario/01-panel.png" width="200"> | <img src="docs/capturas/beneficiario/02-reportes.png" width="200"> | <img src="docs/capturas/beneficiario/03-usuarios.png" width="200"> | <img src="docs/capturas/beneficiario/04-negocio.png" width="200"> |
-
-### Administrador (personal)
-
-| Código de turno | Mesas | Pedidos | Cuenta y cobro |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/capturas/administrador/01-turno.png" width="200"> | <img src="docs/capturas/administrador/02-mesas.png" width="200"> | <img src="docs/capturas/administrador/03-pedidos.png" width="200"> | <img src="docs/capturas/administrador/04-cobrar.png" width="200"> |
-
-### Cliente
-
-| Bienvenida | Menú | Mi pedido | Pedido enviado |
-|:---:|:---:|:---:|:---:|
-| <img src="docs/capturas/cliente/01-bienvenida.png" width="200"> | <img src="docs/capturas/cliente/02-menu.png" width="200"> | <img src="docs/capturas/cliente/03-mi-pedido.png" width="200"> | <img src="docs/capturas/cliente/04-pedido-enviado.png" width="200"> |
+Las interfaces de **beneficiario**, **administrador** y **cliente**, tomadas en un celular Android, están en la
+[página de la app](https://ilewelyn.github.io/rim-coffee-app/#capturas) y en la carpeta [`docs/capturas`](docs/capturas).
 
 ---
 
