@@ -87,7 +87,8 @@ jobs:
       - name: Ficha técnica, firma y SHA-256
         run: |
           BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
-          "$BT/apksigner" verify --verbose --print-certs rim-coffee.apk > firma.txt
+          "$BT/apksigner" verify --verbose --print-certs rim-coffee.apk > firma.txt 2>&1 || { cat firma.txt; exit 1; }
+          cat firma.txt
           "$BT/aapt2" dump badging rim-coffee.apk > badging.txt
           grep -E "^(package|sdkVersion|minSdkVersion|targetSdkVersion|uses-permission)" badging.txt || true
           "$BT/aapt2" dump permissions rim-coffee.apk > permisos.txt

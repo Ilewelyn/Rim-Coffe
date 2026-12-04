@@ -67,9 +67,9 @@ if minimo == "?":
     minimo = campo(r"minSdkVersion='(\d+)'")
 permisos = sorted(set(re.findall(r"uses-permission: name='([^']+)'", badging)))
 
-dn = campo(r"Signer #1 certificate DN: (.+)", firma)
-cert_sha256 = campo(r"Signer #1 certificate SHA-256 digest: ([0-9a-f]+)", firma)
-cert_sha1 = campo(r"Signer #1 certificate SHA-1 digest: ([0-9a-f]+)", firma)
+dn = campo(r"certificate DN: (.+)", firma)
+cert_sha256 = campo(r"certificate SHA-256 digest: ([0-9a-fA-F]+)", firma)
+cert_sha1 = campo(r"certificate SHA-1 digest: ([0-9a-fA-F]+)", firma)
 esquemas = [f"v{n}" for n in ("1", "2", "3", "3.1", "4")
             if re.search(rf"Verified using v{re.escape(n)} scheme[^:]*: true", firma)]
 de_release = os.environ.get("FIRMA") == "release"
