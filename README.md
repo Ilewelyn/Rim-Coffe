@@ -10,7 +10,7 @@ Primer cliente: **Rimbaud's Coffee**. La app sirve para **cualquier cafetería**
 | | |
 |---|---|
 | **Descargar** | Huawei AppGallery: *(pon aquí el enlace cuando la app esté publicada)* · APK firmada en [Releases](../../releases) |
-| **Versión** | 5.2.0 (código 8) |
+| **Versión** | 5.3.0 (código 9) |
 | **Requisitos** | Android 7.0 o superior (API 24) · conexión a internet para sincronizar (sin internet sigue funcionando y sube los cambios después) |
 | **Equipo** | *(nombres de los integrantes)* |
 | **Privacidad** | [Política de privacidad](docs/privacidad.html) |
@@ -31,8 +31,8 @@ Una tablet en el mostrador, **una cuenta por negocio** (correo y contraseña, o 
 
 1. Se inicia sesión con la cuenta del negocio. Aparece **"¿Quién atiende?"** y la persona escribe su código.
 2. *Mesas* → mesa libre → se elige quién atiende (por defecto, quien tiene el turno) → **Entregar la tablet al cliente**.
-3. El cliente escribe su nombre, arma su pedido y lo envía. Aparece "Devuelve la tablet".
-4. Quien atiende toca *Soy quien atiende: ver el pedido* (o mantiene presionado el logo) y escribe **su código**. La app abre **Pedidos** con su turno.
+3. El cliente escribe su nombre, arma su pedido y lo envía. Aparece "En un momento le entregamos su pedido": puede volver con *Agregar algo más* (se suma a la misma cuenta) o el personal toca *Panel de administrador* y escribe su código.
+4. Quien atiende toca *Panel de administrador* (o mantiene presionado el logo) y escribe **su código**. La app abre **Pedidos** con su turno.
 5. Cambia estados (Recibido → En preparación → Listo → Entregado) y **cobra**. Queda registrado quién atendió y quién cobró.
 6. Si alguien no tiene un permiso (por ejemplo, cobrar), la app pide el código de alguien que sí lo tenga.
 
