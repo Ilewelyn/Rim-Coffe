@@ -10,7 +10,7 @@ Primer cliente: **Rimbaud's Coffee**. La app sirve para **cualquier cafetería**
 | | |
 |---|---|
 | **Descargar** | Huawei AppGallery: *(pon aquí el enlace cuando la app esté publicada)* · APK firmada en [Releases](../../releases) |
-| **Versión** | 5.3.0 (código 9) |
+| **Versión** | 5.3.1 (código 10) |
 | **Requisitos** | Android 7.0 o superior (API 24) · conexión a internet para sincronizar (sin internet sigue funcionando y sube los cambios después) |
 | **Equipo** | *(nombres de los integrantes)* |
 | **Privacidad** | [Política de privacidad](docs/privacidad.html) |
