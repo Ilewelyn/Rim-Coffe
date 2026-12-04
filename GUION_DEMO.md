@@ -2,7 +2,7 @@
 
 Antes: APK instalada (o `flutter run`), app **recién instalada** (sin datos).
 
-**Datos:** correo `cafeteria.rim.coffe@gmail.com` · contraseña `rimcoffe_67` · beneficiario código `2468` · Luis `1357` · Ana `1470`
+**Datos:** correo `cafeteria.rim.coffe@gmail.com` · beneficiario código `2468` · Luis `1357` · Ana `1470`
 
 1. **Splash → Login**: logo y nombre con desvanecido. Mostrar el botón *Continuar con Google*.
 2. **Validaciones**: login vacío, correo `ana@` → errores. *Crear mi negocio*: campos vacíos, contraseña `abcdef`, códigos que no coinciden → errores.

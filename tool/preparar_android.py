@@ -67,7 +67,8 @@ g = re.sub(r"compileSdk\s*=\s*flutter\.compileSdkVersion",
 # Firma de release: lee android/key.properties (lo escribe GitHub Actions con
 # el keystore guardado como secreto). Sin ese archivo se usa la llave debug.
 if kts and "firmaRelease" not in g:
-    g = g.replace("android {", """val firmaRelease = java.util.Properties().apply {
+    g = "import java.util.Properties\n\n" + g
+    g = g.replace("android {", """val firmaRelease = Properties().apply {
     val archivo = rootProject.file("key.properties")
     if (archivo.exists()) archivo.inputStream().use { load(it) }
 }

@@ -7,6 +7,14 @@ Primer cliente: **Rimbaud's Coffee**. La app sirve para **cualquier cafetería**
 > Cada dispositivo guarda además una copia en **SQLite** (`rim_coffee.db`), así que sigue funcionando sin internet y sube los cambios al volver la conexión.
 > Las contraseñas y los códigos se guardan cifrados (SHA-256 con sal).
 
+| | |
+|---|---|
+| **Descargar** | Huawei AppGallery: *(pon aquí el enlace cuando la app esté publicada)* · APK firmada en [Releases](../../releases) |
+| **Versión** | 5.2.0 (código 8) |
+| **Requisitos** | Android 7.0 o superior (API 24) · conexión a internet para sincronizar (sin internet sigue funcionando y sube los cambios después) |
+| **Equipo** | *(nombres de los integrantes)* |
+| **Privacidad** | [Política de privacidad](docs/privacidad.html) |
+
 ---
 
 ## 1. Cómo funciona
@@ -33,7 +41,7 @@ Una tablet en el mostrador, **una cuenta por negocio** (correo y contraseña, o 
 - *Mi turno → Cambiar mi código*: cualquier usuario (pide el código actual).
 - *Mi turno → Cambiar de usuario*: bloquea la tablet para que entre otra persona.
 - *Panel → Usuarios*: altas, bajas, reactivar, rol, permisos y **restablecer códigos olvidados**.
-- *Panel → Seguridad*: cambiar la contraseña de la cuenta, vincular Google, respaldo y borrar datos.
+- *Panel → Seguridad*: cambiar la contraseña de la cuenta, vincular Google y ver la base de datos.
 - *Panel → Negocio*: logo (desde la galería), nombre, eslogan, teléfono, horario, mesas y categorías del menú.
 - *¿Olvidaste tu contraseña?* en el login: se confirma con el código del beneficiario (o con Google) y se crea una nueva.
 
@@ -59,10 +67,38 @@ En Mac o Linux, sin `setup.bat`: `flutter create --platforms=android,web --org c
 restaura `tool/main_template.dart` como `lib/main.dart` y `tool/pubspec_template.yaml` como `pubspec.yaml` →
 `flutter pub get` → `dart run flutter_launcher_icons` → `flutter run`.
 
+### Firma de la APK (keystore de release)
+
+Las APK de **Releases** son de tipo *release* y van firmadas con el keystore propio `rim-coffee-release.jks`
+(alias `rimcoffee`, RSA 2048, válido hasta 2054). El keystore **no** está en el repositorio: GitHub Actions lo toma de los
+secretos del repositorio (*Settings → Secrets and variables → Actions*):
+
+| Secreto | Contenido |
+|---|---|
+| `KEYSTORE_BASE64` | el archivo `.jks` en base64 |
+| `KEYSTORE_PASSWORD` | contraseña del keystore y de la llave |
+| `KEY_ALIAS` | `rimcoffee` |
+
+Cada compilación publica junto a la APK su **ficha técnica** (`FICHA_TECNICA.md`): versión, fecha, Android mínimo y
+objetivo, SHA-256 del archivo, huellas del certificado y permisos con su justificación. La genera
+`tool/ficha_tecnica.py` leyendo la APK ya firmada, así que siempre coincide con el archivo.
+Para comprobar la firma: `apksigner verify --print-certs rim-coffee.apk`.
+
+### Permisos
+
+| Permiso | Para qué |
+|---|---|
+| `INTERNET` | Sincronizar con la nube e iniciar sesión |
+| `POST_NOTIFICATIONS` | Avisos de mesa abierta más de 2 h y de pedido sin iniciar |
+| `RECEIVE_BOOT_COMPLETED` | Reprogramar esos avisos después de reiniciar el dispositivo |
+
+No pide ubicación, cámara, micrófono, contactos, SMS, llamadas ni accesibilidad.
+
 ### Iniciar sesión con Google
 
 Ya viene en la app. Para activarlo hay que registrar la app en Google Cloud **una vez**: sigue **[GOOGLE_LOGIN.md](GOOGLE_LOGIN.md)**.
 Mientras tanto, el botón avisa que no está configurado y todo funciona con correo y contraseña.
+En celulares **sin servicios de Google** (por ejemplo, Huawei recientes) el botón no aparece y se entra con correo y contraseña.
 
 ## 3. Datos para la demostración
 
@@ -72,7 +108,7 @@ La app arranca sin negocio. En el login toca **Crear mi negocio** y llena los cu
 |---|---|
 | Negocio | `Rim Coffee` · eslogan `Arte y café` |
 | Correo | `cafeteria.rim.coffe@gmail.com` |
-| Contraseña | `rimcoffe_67` |
+| Contraseña | la que tú elijas (mínimo 6 caracteres) |
 | Beneficiario | tu nombre · código `2468` |
 | Mesas / menú | 6 · Menú de ejemplo |
 
@@ -172,4 +208,4 @@ El patrón Observer es `ChangeNotifier` + `ListenableBuilder`. Pruebas en `test/
 - Si dos dispositivos cambian el mismo registro al mismo tiempo, gana el último en guardarse.
 - Las fotos elegidas de la galería (productos y logo) se guardan en el dispositivo donde se eligieron; en otros dispositivos se ve la imagen por defecto.
 - El plan gratis de Supabase pausa el proyecto tras una semana sin uso; se reactiva desde supabase.com.
-- La llave de firma `tool/firma/debug.keystore` es para pruebas. Para Play Store hace falta una llave de publicación propia.
+- `tool/firma/debug.keystore` es solo la llave de prueba (se usa si faltan los secretos del keystore de release).
