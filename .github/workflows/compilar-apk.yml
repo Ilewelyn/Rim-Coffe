@@ -6,6 +6,11 @@ name: Compilar APK
 on:
   push:
     branches: [main, master]
+    # Cambios solo de documentación o capturas no vuelven a compilar.
+    paths-ignore:
+      - 'docs/**'
+      - 'screenshots/**'
+      - '**.md'
   workflow_dispatch:
 
 permissions:
@@ -105,11 +110,30 @@ jobs:
             rim-coffee.apk
             FICHA_TECNICA.md
 
+      # Una publicación por versión (la de pubspec.yaml). Si esa versión ya
+      # está publicada no se vuelve a subir, para no borrar su conteo de
+      # descargas: sube el número de versión para publicar una nueva.
+      - name: Versión a publicar
+        id: version
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          V=$(grep -m1 '^version:' pubspec.yaml | sed 's/version:[[:space:]]*//; s/+.*//')
+          echo "numero=$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" --repo "$GITHUB_REPOSITORY" > /dev/null 2>&1; then
+            echo "publicar=no" >> "$GITHUB_OUTPUT"
+            echo "::notice::La versión $V ya está publicada; la APK queda solo en Artifacts."
+          else
+            echo "publicar=si" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Publicar en Releases
+        if: steps.version.outputs.publicar == 'si'
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: apk-${{ github.run_number }}
-          name: Rim Coffee (compilación ${{ github.run_number }})
+          tag_name: v${{ steps.version.outputs.numero }}
+          name: Rim Coffee ${{ steps.version.outputs.numero }}
+          make_latest: true
           body_path: FICHA_TECNICA.md
           files: |
             rim-coffee.apk
