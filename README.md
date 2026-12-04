@@ -6,17 +6,17 @@
 
 **El mostrador digital para cafeterías:** menú, mesas, pedidos, cobro y reportes en una tablet o celular.
 
-[![Versión](https://img.shields.io/github/v/release/Ilewelyn/rim_coffe?label=versi%C3%B3n&color=237F86&style=for-the-badge)](https://github.com/Ilewelyn/rim_coffe/releases/latest)
-[![Descargas](https://img.shields.io/github/downloads/Ilewelyn/rim_coffe/total?label=descargas&color=E8913F&style=for-the-badge)](https://github.com/Ilewelyn/rim_coffe/releases)
+[![Versión](https://img.shields.io/github/v/release/Ilewelyn/rim-coffee-app?label=versi%C3%B3n&color=237F86&style=for-the-badge)](https://github.com/Ilewelyn/rim-coffee-app/releases/latest)
+[![Descargas](https://img.shields.io/github/downloads/Ilewelyn/rim-coffee-app/total?label=descargas&color=E8913F&style=for-the-badge)](https://github.com/Ilewelyn/rim-coffee-app/releases)
 [![Android](https://img.shields.io/badge/Android-7.0%2B-173650?style=for-the-badge&logo=android&logoColor=white)](#requisitos)
 [![Flutter](https://img.shields.io/badge/Flutter-Material%203-02569B?style=for-the-badge&logo=flutter&logoColor=white)](https://flutter.dev)
 
-<a href="https://github.com/Ilewelyn/rim_coffe/releases/latest/download/rim-coffee.apk">
+<a href="https://github.com/Ilewelyn/rim-coffee-app/releases/latest/download/rim-coffee.apk">
   <img src="docs/img/boton-descargar.svg" alt="Descargar APK" width="320">
 </a>
 
 <sub>Descarga la última versión firmada. El contador de descargas lo lleva GitHub.<br>
-<a href="https://ilewelyn.github.io/rim_coffe/">Página de descarga</a> · <a href="https://github.com/Ilewelyn/rim_coffe/releases">Todas las versiones</a> · <a href="CHANGELOG.md">Cambios</a> · <a href="docs/privacidad.html">Privacidad</a></sub>
+<a href="https://ilewelyn.github.io/rim-coffee-app/">Página de descarga</a> · <a href="https://github.com/Ilewelyn/rim-coffee-app/releases">Todas las versiones</a> · <a href="CHANGELOG.md">Cambios</a> · <a href="docs/privacidad.html">Privacidad</a></sub>
 
 </div>
 
@@ -46,19 +46,19 @@ Pruebas de las interfaces principales de cada rol, tomadas en un celular Android
 
 | Panel | Reportes | Usuarios y códigos | Negocio |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/beneficiario/01-panel.png" width="200"> | <img src="screenshots/beneficiario/02-reportes.png" width="200"> | <img src="screenshots/beneficiario/03-usuarios.png" width="200"> | <img src="screenshots/beneficiario/04-negocio.png" width="200"> |
+| <img src="docs/capturas/beneficiario/01-panel.png" width="200"> | <img src="docs/capturas/beneficiario/02-reportes.png" width="200"> | <img src="docs/capturas/beneficiario/03-usuarios.png" width="200"> | <img src="docs/capturas/beneficiario/04-negocio.png" width="200"> |
 
 ### Administrador (personal)
 
 | Código de turno | Mesas | Pedidos | Cuenta y cobro |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/administrador/01-turno.png" width="200"> | <img src="screenshots/administrador/02-mesas.png" width="200"> | <img src="screenshots/administrador/03-pedidos.png" width="200"> | <img src="screenshots/administrador/04-cobrar.png" width="200"> |
+| <img src="docs/capturas/administrador/01-turno.png" width="200"> | <img src="docs/capturas/administrador/02-mesas.png" width="200"> | <img src="docs/capturas/administrador/03-pedidos.png" width="200"> | <img src="docs/capturas/administrador/04-cobrar.png" width="200"> |
 
 ### Cliente
 
 | Bienvenida | Menú | Mi pedido | Pedido enviado |
 |:---:|:---:|:---:|:---:|
-| <img src="screenshots/cliente/01-bienvenida.png" width="200"> | <img src="screenshots/cliente/02-menu.png" width="200"> | <img src="screenshots/cliente/03-mi-pedido.png" width="200"> | <img src="screenshots/cliente/04-pedido-enviado.png" width="200"> |
+| <img src="docs/capturas/cliente/01-bienvenida.png" width="200"> | <img src="docs/capturas/cliente/02-menu.png" width="200"> | <img src="docs/capturas/cliente/03-mi-pedido.png" width="200"> | <img src="docs/capturas/cliente/04-pedido-enviado.png" width="200"> |
 
 ---
 
@@ -223,7 +223,7 @@ El patrón Observer es `ChangeNotifier` + `ListenableBuilder`. Pruebas en `test/
 ```
 .github/workflows/   compila, prueba, firma y publica la APK
 docs/                política de privacidad, página de descarga, logo y botón
-screenshots/         capturas desde un dispositivo (beneficiario, administrador, cliente)
+docs/capturas/       capturas desde un dispositivo (beneficiario, administrador, cliente)
 test/                pruebas automáticas
 tool/                scripts de compilación, ficha técnica y puente a la nube
 ```

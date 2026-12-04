@@ -9,7 +9,6 @@ on:
     # Cambios solo de documentación o capturas no vuelven a compilar.
     paths-ignore:
       - 'docs/**'
-      - 'screenshots/**'
       - '**.md'
   workflow_dispatch:
 

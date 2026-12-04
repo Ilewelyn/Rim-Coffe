@@ -1,7 +1,7 @@
 # Capturas desde un dispositivo
 
 Toma cada captura en el celular con la app instalada desde el botón **Descargar APK**
-y guárdala aquí con este nombre exacto (PNG o JPG renombrado a `.png`):
+y guárdala en esta carpeta (`docs/capturas/`) con este nombre exacto (PNG o JPG renombrado a `.png`):
 
 | Carpeta | Archivo | Pantalla |
 |---|---|---|
